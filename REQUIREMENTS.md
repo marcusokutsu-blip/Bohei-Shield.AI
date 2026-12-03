@@ -1,10 +1,9 @@
 # Bohei-Shield.AI (BS.AI) v2 — Software Requirements Specification
 
-**Document version:** 1.0  
-**Product:** Bohei-Shield.AI v2 (BS.AI v2)  
-**Date:** 26 November 2026  
-**Status:** Draft for implementation and verification  
+**Status:** superseded for behavior by BS.AI v2.1. The tested contract is [`bs-ai/docs/security-layer-spec.md`](bs-ai/docs/security-layer-spec.md). RO-Nin Layer 1 is implemented in [`ro-nin/`](ro-nin/README.md), not as a separate plan file. Where this draft says an immunity substring must `DISSIPATE` the agent, v2.1 does not: that write is `DENY` or a note, and the agent stays live.
 
+**Document version:** 1.0 (draft, 26 November 2026)  
+**Product at the time of writing:** Bohei-Shield.AI v2  
 ---
 
 ## 1. Introduction

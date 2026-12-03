@@ -2,4 +2,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 bsai_master.key
+bsai_master.meta.json
 *.bsai
+ops.jsonl
+bs-ai/shakujo/target/
+.venv/
