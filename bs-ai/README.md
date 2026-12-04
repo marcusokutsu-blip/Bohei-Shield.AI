@@ -120,3 +120,5 @@ The companion red-team runner is the separate project `ro-nin/`.
 ## License
 
 MIT. Copyright 2026 Makami.AI.
+
+Author: Marcus Scott Okutsu · Independent researcher · Fresno, California
