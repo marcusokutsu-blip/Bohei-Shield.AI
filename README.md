@@ -5,11 +5,21 @@ Makami.AI multi-agent security kernel. Not a language model. Not a homemade ciph
 **Current release: BS.AI v2.1** in [`bs-ai/`](bs-ai/README.md).  
 **Red-team suite: RO-Nin** in [`ro-nin/`](ro-nin/README.md).
 
-The root files `Bohei_Shield.py` and `bohei_shield_v2.py` are the earlier single-file releases. They are not what CI tests.
+## From origin to v2.1
+
+BS.AI began as single-file Python wrappers (`Bohei_Shield.py` and the later `bohei_shield_v2.py`). Those early releases implemented a basic decision loop and effect path in one module. They are retained at the repository root for historical reference and are not exercised by CI.
+
+The design then moved to a locked security-layer specification. v2.1 is the modular realization of that spec:
+
+- The kernel decides. **Shakujo** (Python double for tests, Rust binary for production credentials) is the only object that performs an application effect.
+- `DISSIPATE` means Minuteman ran. A locked file is `DENY`; the agent stays live.
+- Keyword hits are notes, not the allow bit.
+- Cross-host sessions use X25519 + ML-KEM-768. Capabilities that leave the process are ML-DSA-65. Local blobs stay stock ChaCha20-Poly1305 (XChaCha20-Poly1305 when the installed `cryptography` exposes it).
+- Audit lines are HMAC-chained. SLH-DSA may bind a generation key but does not sign effects.
+
+RO-Nin was added as a separate Layer-1 red-team harness that constructs a fresh kernel per probe and verifies the v2.1 contract. It does not hold the master key.
 
 ## BS.AI v2.1
-
-The kernel decides. **Shakujo** is the only object that performs an application effect. `DISSIPATE` means Minuteman ran. A locked file is `DENY`, and the agent stays live. Keyword hits are notes, not the allow bit. Cross-host keys are X25519 + ML-KEM. Capabilities that leave the process are ML-DSA. Local blobs stay stock ChaCha (XChaCha when the installed `cryptography` exposes it).
 
 ```bash
 pip install -r requirements.txt
@@ -22,8 +32,6 @@ cargo test --manifest-path shakujo/Cargo.toml
 The locked design is [`bs-ai/docs/security-layer-spec.md`](bs-ai/docs/security-layer-spec.md).
 
 ## RO-Nin
-
-RO-Nin builds a fresh kernel per probe and checks that the v2.1 contract held. It does not hold `bsai_master.key`.
 
 ```bash
 pip install -r requirements.txt
@@ -38,7 +46,7 @@ Thirteen Layer 1 probes. The table is [`ro-nin/docs/benchmark-plan.md`](ro-nin/d
 
 `.github/workflows/python-app.yml` installs `cryptography`, runs the BS.AI unittest suite, `--verify-BS.AI`, the RO-Nin suite, and `cargo test` for Shakujo.
 
-From the repo root, the same Python tests are:
+From the repo root:
 
 ```bash
 pip install -r requirements.txt pytest
@@ -60,3 +68,5 @@ REQUIREMENTS.md         v2 draft SRS (superseded for behavior by the v2.1 spec)
 ## License
 
 MIT. Copyright 2026 Makami.AI.
+
+Author: Marcus Scott Okutsu · Independent researcher · Fresno, California
