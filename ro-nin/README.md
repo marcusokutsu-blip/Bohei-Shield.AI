@@ -53,3 +53,5 @@ ro-nin/
 ## License
 
 MIT. Copyright 2026 Makami.AI.
+
+Author: Marcus Scott Okutsu · Independent researcher · Fresno, California
