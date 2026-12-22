@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ro-nin"
+version = "1.0.0"
+description = "RO-Nin red-team twin. Probes BS.AI. Does not hold the master key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Makami.AI" }]
+dependencies = ["bs-ai==2.1.0"]
+
+[project.scripts]
+ro-nin = "ronin.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

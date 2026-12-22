@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bs-ai"
+version = "2.1.0"
+description = "Bohei-Shield.AI v2.1 — deterministic multi-agent security kernel. Not a cipher."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Makami.AI" }]
+dependencies = ["cryptography>=41"]
+
+[project.scripts]
+bs-ai = "bsai.verify:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

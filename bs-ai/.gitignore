@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.bsai
+bsai_master.key
+bsai_master.meta.json
+ops.jsonl
+shakujo/target/

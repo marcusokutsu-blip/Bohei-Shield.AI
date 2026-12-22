@@ -1,0 +1,3 @@
+# Install the sibling kernel first:
+#   pip install -e ../bs-ai
+bs-ai==2.1.0
